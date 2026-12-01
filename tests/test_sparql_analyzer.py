@@ -323,6 +323,14 @@ ORDER BY DESC (?count)
                 cm.output,
             )
 
+    def test_add_missing_prefixes_on_invalid_jinja_template(self):
+        """
+        Test add_missing_prefixes on valid query that is not a valid Jinja template
+        """
+        query = "SELECT * WHERE { ?s wdt:P31 ?o } # {{int:foo-bar}}"
+        fixed_query = SparqlAnalyzer.add_missing_prefixes(query)
+        self.assertTrue(SparqlAnalyzer.is_valid(fixed_query))
+
     def test_fill_with_sample_query_parameters_with_parameterless_query(self):
         """
         Test fill_with_sample_query_parameters with parameterless query.

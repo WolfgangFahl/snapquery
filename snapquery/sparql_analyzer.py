@@ -9,7 +9,7 @@ import re
 from collections import Counter
 from typing import Iterable, Union
 
-from jinja2 import Environment, Template, meta
+from jinja2 import Environment, Template, TemplateSyntaxError, meta
 from rdflib.plugins.sparql import prepareQuery
 from rdflib.plugins.sparql.parser import parseQuery
 from rdflib.plugins.sparql.parserutils import CompValue
@@ -147,8 +147,11 @@ class SparqlAnalyzer:
         try:
             # normalize query for parsing
             prepared_query = query
-            if cls.has_parameter(prepared_query):
-                prepared_query = cls.fill_with_sample_query_parameters(prepared_query)
+            try:
+                if cls.has_parameter(prepared_query):
+                    prepared_query = cls.fill_with_sample_query_parameters(prepared_query)
+            except TemplateSyntaxError as e:
+                logger.warning(f"Query is not a valid Jinja template, parameters are not filled: {e}")
             if cls.has_blazegraph_with_clause(prepared_query):
                 prepared_query = cls.transform_with_clause_to_subquery(prepared_query)
             # extract used and declared prefixes

@@ -47,7 +47,18 @@ class PersonName:
     @property
     def ui_label(self) -> str:
         return self.name
-    
+
+    def parse_label(self):
+        """
+        get given name (first word) and family name (last word) from label
+        """
+        if self.label:
+            words = self.label.split()
+            if not self.given_name and len(words) > 1:
+                self.given_name = words[0]
+            if not self.family_name and words:
+                self.family_name = words[-1]
+
 @dataclass
 class Person(PersonName):
     """

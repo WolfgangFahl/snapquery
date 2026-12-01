@@ -82,5 +82,6 @@ WHERE {
                 dblp_author_id=pr.get("dblp_author_id"),
                 orcid_id=pr.get("orcid_id"),
             )
+            person.parse_label()
             persons.append(person)
         return persons

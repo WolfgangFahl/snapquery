@@ -234,7 +234,7 @@ class SnapQueryWebServer(InputWebserver):
             name: str = fastapi.Path(description="The specific name of the query to be executed.", examples=["cats"]),
             endpoint_name: str = fastapi.Query(default="wikidata", examples=sorted(self.nqm.endpoints)),
             limit: int | None = fastapi.Query(default=None),
-            format: Format | None = fastapi.Query(default=Format.html, exampes=[f.name for f in Format]),
+            format: Format | None = fastapi.Query(default=Format.html, examples=[f.name for f in Format]),
         ):
             """
             Executes a SPARQL query by name within a specified namespace, formats the results, and returns them as an HTML response.

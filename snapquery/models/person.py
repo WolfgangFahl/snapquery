@@ -6,7 +6,6 @@ refactored to snapquery by WF 2024-05
 """
 from dataclasses import dataclass, fields
 from typing import List, Optional
-from nameparser import HumanName
 
 @dataclass
 class Affiliation:
@@ -37,7 +36,7 @@ class PersonName:
     @property
     def name(self) -> str:
         if not self.given_name and not self.family_name:
-            return "❓"  # empty
+            return self.label if self.label else "❓"  # empty
         elif not self.given_name:
             return self.family_name
         elif not self.family_name:
@@ -49,17 +48,6 @@ class PersonName:
     def ui_label(self) -> str:
         return self.name
     
-    def parse_label(self):
-        """
-        get family name and given name from label
-        """
-        if self.label:
-            human_name=HumanName(self.label)
-            if not self.family_name and human_name.last:
-                self.family_name=human_name.last
-            if not self.given_name and human_name.first:
-                self.given_name=human_name.first
-        
 @dataclass
 class Person(PersonName):
     """
